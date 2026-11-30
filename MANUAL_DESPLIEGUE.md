@@ -1,7 +1,5 @@
 # Manual de despliegue — Biblioteca Digital
 
-> Borrador inicial basado en la configuración probada en Ubuntu Server. Antes de publicar, sustituye `POR_COMPLETAR`
-
 ## 1. Arquitectura y requisitos
 
 Servicios:
