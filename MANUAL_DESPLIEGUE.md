@@ -179,12 +179,22 @@ psql -h 172.30.30.80 -U biblioteca -d biblioteca
 
 Introducir la contraseña configurada para PostgreSQL cuando se solicite.
 
-Ejemplo de consulta:
+Ejemplo de consultas:
 
 ```sql
 SELECT id, titulo, autor, anio
 FROM libros
 ORDER BY id;
+
+UPDATE libros
+SET anio = -800
+WHERE id = 5
+RETURNING id, titulo, autor, anio;
+
+UPDATE libros
+SET anio = NULL
+WHERE id = 5
+RETURNING id, titulo, autor, anio;
 ```
 
 Salir de `psql` con `\q` y salir de Bastion con `exit`.
@@ -196,7 +206,7 @@ La dirección `172.30.30.80` corresponde al IPAM utilizado en la configuración 
 El servicio `dns` utiliza dnsmasq, configurado en `dns/dnsmasq.conf`. Para probar una resolución desde un contenedor que tenga `getent`:
 
 ```bash
-getent hosts postgres.biblioteca.local
+docker exec biblioteca-digital-api-1 getent hosts postgres.biblioteca.local
 ```
 
 Nginx utiliza el DNS interno de Docker para resolver el nombre de servicio `api` y distribuir las solicitudes entre las réplicas. No se fija `api.biblioteca.local` a la IP de una sola réplica si se quiere representar ambas.
@@ -311,8 +321,12 @@ ssh -N -L 19999:127.0.0.1:19999 osboxes@127.0.0.1 -p 2222
 
 Entrar a Dashboard Netdata
 
+```text
 http://127.0.0.1:19999
+```
 
 Entrar a Biblioteca Digital
 
+```text
 http://127.0.0.1:8080
+```
